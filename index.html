@@ -115,9 +115,6 @@ h2{font-size:27px;line-height:1.38;font-weight:700}
 .dots{display:flex;justify-content:center;gap:6px;margin-top:16px}
 .dots i{width:6px;height:6px;border-radius:99px;background:#DDDDDF;transition:width .3s,background .3s}
 .dots i.on{width:22px;background:var(--sage)}
-.bonus{margin-top:40px;background:var(--card);border-radius:20px;padding:26px 24px;text-align:left}
-.bonus .tag{display:inline-block;font-size:14px;font-weight:700;color:var(--sage);margin-bottom:8px}
-.bonus p{margin:0;font-size:15px;color:var(--soft);line-height:1.6}.bonus b{color:var(--ink);display:block;font-size:18px;letter-spacing:-.04em;margin-bottom:8px}
 /* space */
 .plan{border-radius:24px;overflow:hidden;background:var(--card)}
 .path{display:flex;align-items:center;gap:8px;margin:20px 0 44px;font-size:14px;font-weight:600}
@@ -280,7 +277,6 @@ footer{padding:28px 20px 40px;font-size:12px;color:var(--soft);text-align:center
 
 /* cost comparison v3 · torn receipt */
 .cpanel{text-align:left}
-.rcpt-case{margin:0 0 12px;font-size:14px;font-weight:700;color:var(--soft);padding-left:2px}
 .stage{--g:#e7e7e3;background:var(--g);border-radius:20px;padding:20px 22px 30px;margin:0 0 10px;overflow:hidden}
 .stage.ours{--g:#D7271D;margin-top:10px}
 .stage .who{margin:0 0 14px;font-size:14px;font-weight:600;color:#636369}
@@ -323,7 +319,7 @@ footer{padding:28px 20px 40px;font-size:12px;color:var(--soft);text-align:center
 .ctabs small{display:block;margin-top:6px;font-size:14px;line-height:1.5;color:var(--soft)}
 .ctabs [aria-selected=true]{border-color:var(--sage);background:#FCF7E4}
 .ctabs [aria-selected=true] b{color:var(--sage)}
-.csum{width:100%;table-layout:fixed;border-collapse:separate;border-spacing:0;margin:0 0 40px;text-align:center;font-size:15px;line-height:1.45;letter-spacing:-.04em}
+.csum{width:100%;table-layout:fixed;border-collapse:separate;border-spacing:0;margin:0 0 28px;text-align:center;font-size:15px;line-height:1.45;letter-spacing:-.04em}
 .csum .cs-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .csum thead td{width:21%}
 .csum th,.csum td{padding:14px 4px;border-bottom:1px solid #E9E4D2}
@@ -335,6 +331,11 @@ footer{padding:28px 20px 40px;font-size:12px;color:var(--soft);text-align:center
 .csum tbody td.me{color:var(--sage);font-weight:700}
 .csum tbody tr:last-child>*{border-bottom:0}
 .csum tbody tr:last-child .me{border-radius:0 0 14px 14px}
+.cfloat{position:sticky;top:64px;height:0;z-index:4}
+.cf-in{position:absolute;left:-20px;right:-20px;top:-64px;display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:68px 20px 10px;background:#fff;border-bottom:1px solid var(--line);opacity:0;visibility:hidden;transform:translateY(-10px);transition:opacity .2s,transform .2s,visibility .2s}
+.cfloat.show .cf-in{opacity:1;visibility:visible;transform:none}
+.cf-in button{min-height:44px;padding:0 4px;border:1.5px solid #E6E1CF;border-radius:99px;background:#fff;color:var(--soft);font:600 15px Pretendard,sans-serif;letter-spacing:-.04em;white-space:nowrap;cursor:pointer}
+.cf-in [aria-pressed=true]{border-color:var(--sage);background:#FCF7E4;color:var(--sage);font-weight:700}
 .cnext{display:flex;align-items:center;justify-content:center;gap:4px;width:100%;min-height:56px;margin:28px 0 0;border:1.5px solid var(--sage);border-radius:99px;background:#fff;color:var(--sage);font:700 16px Pretendard,sans-serif;letter-spacing:-.03em;cursor:pointer}
 .cnext svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
 .ptable{width:100%;table-layout:fixed;border-collapse:separate;border-spacing:0;margin:0 0 28px;text-align:center}
@@ -497,8 +498,8 @@ footer{padding:28px 20px 40px;font-size:12px;color:var(--soft);text-align:center
 .fx .chk li.rv.in{transform:none}
 .fx .cut img,.fx .plan img{clip-path:inset(14% 10% 14% 10% round 24px);transform:scale(1.18);transition:clip-path 1.6s cubic-bezier(.6,0,.2,1),transform 2.2s cubic-bezier(.2,.7,.2,1)}
 .fx .cut.in img,.fx .plan.on img{clip-path:inset(0 round 24px);transform:none}
-.fx .bonus.rv,.fx .hcard.rv{transform:translateY(40px) scale(.94)}
-.fx .bonus.rv.in,.fx .hcard.rv.in{transform:none}
+.fx .hcard.rv{transform:translateY(40px) scale(.94)}
+.fx .hcard.rv.in{transform:none}
 .turn{position:relative}
 .cf{position:absolute;left:50%;top:60%;width:9px;height:14px;border-radius:2px;pointer-events:none;z-index:3}
 .cf.b{width:12px;height:15px;border-radius:50%}
@@ -609,7 +610,6 @@ footer{padding:28px 20px 40px;font-size:12px;color:var(--soft);text-align:center
   </div>
   <div class="dots" id="dots"><i class="on"></i><i></i><i></i></div>
   <div class="cnav"><button type="button" id="prev" aria-label="이전 포인트" disabled><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"></path></svg></button><button type="button" id="next" aria-label="다음 포인트"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"></path></svg></button></div>
-  <div class="bonus rv"><span class="tag">하나 더</span><p><b>매년 같은 자리, 우리의 한 장</b>원하시는 분께만 1년 뒤 작년 사진과 함께 안내해 드려요. 가족도 친구도, 해마다 같은 자리에서 찍으면 1년이 한 장씩 쌓여요.</p></div>
 </section>
 
 <section id="cost">
@@ -622,9 +622,10 @@ footer{padding:28px 20px 40px;font-size:12px;color:var(--soft);text-align:center
     <h2>부모님 생신 2차,<br>카페보다 편하게 모여요</h2>
     <p class="lead">밥 먹고 나서<br>케이크 자를 곳이 마땅치 않을 때요.</p>
   </div>
+  <div class="cfloat" inert><div class="cf-in"><button type="button" data-go="ct1" aria-pressed="true">돌·생일·브라이덜</button><button type="button" data-go="ct2" aria-pressed="false">부모님 생신 2차</button></div></div>
   <div class="ctabs" role="tablist" aria-label="비교할 모임">
     <button type="button" role="tab" id="ct1" aria-selected="true" aria-controls="cp1"><b>돌·생일·브라이덜</b><small>비용은 비슷한데<br>뒷정리가 없어요</small></button>
-    <button type="button" role="tab" id="ct2" aria-selected="false" aria-controls="cp2" tabindex="-1"><b>부모님 생신 2차</b><small>식당/카페<br>눈치 보지 않고</small></button>
+    <button type="button" role="tab" id="ct2" aria-selected="false" aria-controls="cp2" tabindex="-1"><b>부모님 생신 2차</b><small>식당/카페 눈치 보지 않고<br>케이크·가족사진까지</small></button>
   </div>
   <div class="cpanel" role="tabpanel" id="cp1" aria-labelledby="ct1">
     <table class="csum">
@@ -636,7 +637,6 @@ footer{padding:28px 20px 40px;font-size:12px;color:var(--soft);text-align:center
         <tr><th scope="row">뒷정리</th><td>설거지·분리수거<br>직접</td><td class="me">대신 해 드려요</td></tr>
       </tbody>
     </table>
-    <p class="rcpt-case">CASE 01 · 돌·생일·브라이덜 직접 준비할 때</p>
     <div class="stage">
       <p class="who"><span class="wl">A</span><b>직접 준비할 때</b><small>온라인 쇼핑몰·대여 평균</small></p>
       <div class="paper">
@@ -687,7 +687,6 @@ footer{padding:28px 20px 40px;font-size:12px;color:var(--soft);text-align:center
         <tr><th scope="row">가족사진</th><td>시끄러워서<br>찍기 어려워요</td><td class="me">포토존에서<br>찍어요</td></tr>
       </tbody>
     </table>
-    <p class="rcpt-case">CASE 02 · 부모님 생신 식사 후 2차 갈 때 (8~10명)</p>
     <div class="stage">
       <p class="who"><span class="wl">A</span><b>카페로 2차 갈 때</b><small>일반 카페 이동 · 식당 후식</small></p>
       <div class="paper">
@@ -1210,14 +1209,20 @@ window.__seen([u],function(){u.classList.add('go')});})();
 <script>(function(){var b=document.getElementById('totop');if(!b)return;var t=function(){b.classList.toggle('show',window.scrollY>600)};window.addEventListener('scroll',t,{passive:true});t();b.addEventListener('click',function(){var r=window.matchMedia('(prefers-reduced-motion: reduce)').matches;window.scrollTo({top:0,behavior:r?'auto':'smooth'})})})();</script>
 <script>
 (function(){var sec=document.getElementById('cost');if(!sec)return;
-var tabs=[].slice.call(sec.querySelectorAll('.ctabs button')),heads=[].slice.call(sec.querySelectorAll('.chead'));
+var tabs=[].slice.call(sec.querySelectorAll('.ctabs button')),heads=[].slice.call(sec.querySelectorAll('.chead')),fl=sec.querySelector('.cfloat'),minis=[].slice.call(fl.querySelectorAll('button')),big=sec.querySelector('.ctabs');
 function sel(t){var id=t.getAttribute('aria-controls');
  tabs.forEach(function(b){var on=b===t;b.setAttribute('aria-selected',on);b.tabIndex=on?0:-1;document.getElementById(b.getAttribute('aria-controls')).hidden=!on});
+ minis.forEach(function(m){m.setAttribute('aria-pressed',m.dataset.go===t.id)});
  heads.forEach(function(x){x.hidden=x.dataset.for!==id;if(!x.hidden)setTimeout(function(){x.querySelector('h2').classList.add('on')},60)})}
 tabs.forEach(function(b,i){b.addEventListener('click',function(){if(b.getAttribute('aria-selected')!=='true')sel(b)});
  b.addEventListener('keydown',function(e){if(e.key!=='ArrowRight'&&e.key!=='ArrowLeft')return;e.preventDefault();var n=tabs[(i+1)%2];sel(n);n.focus()})});
 [].forEach.call(sec.querySelectorAll('.cnext'),function(b){b.addEventListener('click',function(){var t=document.getElementById(b.dataset.go);sel(t);t.focus({preventScroll:true});
  heads.filter(function(x){return !x.hidden})[0].scrollIntoView({block:'start',behavior:'auto'})})});
+/* 큰 탭이 지나가면 얇은 탭을 상단에 띄우고, 비교 영역이 끝나면 숨김 */
+var BAR=122,bar=function(){var on=big.getBoundingClientRect().bottom<BAR&&sec.getBoundingClientRect().bottom>BAR+40;if(on!==fl.classList.contains('show')){fl.classList.toggle('show',on);fl.inert=!on}};
+addEventListener('scroll',bar,{passive:true});addEventListener('resize',bar);bar();
+minis.forEach(function(m){m.addEventListener('click',function(){if(m.getAttribute('aria-pressed')==='true')return;var t=document.getElementById(m.dataset.go);sel(t);
+ var p=document.getElementById(t.getAttribute('aria-controls'));scrollTo({top:p.getBoundingClientRect().top+scrollY-BAR-14,behavior:'instant'});bar()})});
 })();
 </script>
 <script>
