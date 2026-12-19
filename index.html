@@ -805,7 +805,7 @@ footer{padding:28px 20px 40px;font-size:12px;color:var(--soft);text-align:center
     <button type="button" id="copy">할인권 이미지 저장</button>
     <p class="msg" id="msg" role="status"></p>
     <ul class="cpt">
-      <li>저장이 안 되면 이미지를 길게 누르거나 화면을 캡처해 주세요.</li>
+      <li>저장이 안 되면 화면을 캡처해 주세요. 캡처한 할인권도 쓸 수 있어요.</li>
       <li>예약할 때 일련번호와 전화번호 뒤 4자리를 알려 주세요.</li>
       <li>매장 오픈일로부터 1년 동안 한 번 쓸 수 있어요.</li>
     </ul>
@@ -1072,22 +1072,44 @@ async function drawCoupon(c){
  return cv.toDataURL('image/png');
 }
 let shown=null;
+/* 카톡 등 앱 안의 브라우저는 페이지에서 만든 이미지를 저장하지 못해서 기기별로 나눔 */
+const UA=navigator.userAgent,IOS=/iPhone|iPad|iPod/i.test(UA)||(/Macintosh/.test(UA)&&navigator.maxTouchPoints>1);
+const KAKAO=/KAKAOTALK/i.test(UA),INAPP=KAKAO||/NAVER\(inapp|Instagram|FBAN|FBAV|FB_IAB|Line\/|DaumApps|; wv\)/i.test(UA);
+const canShare=file=>IOS&&!!navigator.canShare&&navigator.canShare({files:[file]});
 async function showCoupon(c){
  const src=await drawCoupon(c),im=$('cpimg');shown={c,src};
  im.src=src;im.alt=`차려진 거실 3만 원 할인권${c.sample?' 견본':''}, 일련번호 ${c.serial}`;
  try{await im.decode()}catch(e){}
  $('cpser').textContent=c.serial;$('msg').textContent='';
+ $('copy').textContent=KAKAO&&!IOS?'브라우저에서 열어 저장하기':'할인권 이미지 저장';
  f.hidden=true;$('again').hidden=true;
  const out=$('out');out.hidden=false;out.focus({preventScroll:true});out.scrollIntoView({behavior:'smooth',block:'start'});
 }
 const saved=store.get('chr_coupon');
 if(saved&&saved.serial&&!TEST){$('again').hidden=false;$('again').addEventListener('click',()=>showCoupon(saved))}
+/* 카톡에서 넘어온 할인권 열기 */
+if(location.hash.startsWith('#coupon&')){
+ const q=new URLSearchParams(location.hash.slice(8)),c={serial:q.get('s')||'',issued_at:q.get('d')||'',name:(q.get('n')||'').slice(0,30),sample:q.has('t')};
+ history.replaceState(null,'',location.pathname+location.search);
+ if(/^CR-([0-9A-Z]{4}-[0-9A-Z]{4}|SAMPLE)$/.test(c.serial)&&!isNaN(Date.parse(c.issued_at))){
+  if(!c.sample)store.set('chr_coupon',c);
+  const go=()=>showCoupon(c);document.readyState==='complete'?go():addEventListener('load',go);
+ }
+}
 $('copy').addEventListener('click',async()=>{
  if(!shown)return;const msg=$('msg'),name=`차려진거실_3만원할인권_${shown.c.serial}.png`;
  const bin=atob(shown.src.split(',')[1]),u8=Uint8Array.from(bin,ch=>ch.charCodeAt(0)),file=new File([u8],name,{type:'image/png'});
- if(matchMedia('(pointer:coarse)').matches&&navigator.canShare&&navigator.canShare({files:[file]})){
+ if(canShare(file)){
   try{await navigator.share({files:[file]});return}catch(e){if(e.name==='AbortError')return}
  }
+ if(KAKAO){
+  /* 할인권 정보를 주소의 # 뒤에 붙여 기본 브라우저로 넘김 (# 뒤는 서버로 전송되지 않음) */
+  const c=shown.c,q=new URLSearchParams({s:c.serial,d:c.issued_at,n:c.name});if(c.sample)q.set('t','1');
+  const url=location.origin+location.pathname+'#coupon&'+q;
+  msg.textContent='브라우저가 열리면 거기서 저장해 주세요. 열리지 않으면 이 화면을 캡처해 주세요. 캡처한 할인권도 쓸 수 있어요.';
+  location.href='kakaotalk://web/openExternal?url='+encodeURIComponent(url);return;
+ }
+ if(INAPP){msg.textContent=IOS?'이미지를 길게 눌러 저장하거나 화면을 캡처해 주세요. 캡처한 할인권도 쓸 수 있어요.':'이 앱에서는 저장이 안 돼요. 화면을 캡처해 주세요. 캡처한 할인권도 쓸 수 있어요.';return}
  const a=document.createElement('a'),u=URL.createObjectURL(file);a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),9000);
  msg.textContent='이미지를 저장했어요. 사진첩이나 다운로드 폴더를 확인해 주세요.';
 });
